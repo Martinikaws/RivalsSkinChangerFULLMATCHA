@@ -655,7 +655,7 @@ local readInventory
 local function modFields(ms)
     local L = _G.__RSC_LAYOUT
     if L and L.thread and L.slot then return L.thread, L.slot end
-    for _, pair in ipairs({{0x168, 0x170}, {0x150, 0x170}, {0x170, 0x178}}) do
+    for _, pair in ipairs({{0x130, 0x150}, {0x168, 0x170}, {0x150, 0x170}, {0x170, 0x178}}) do
         local okP, p = pcall(memory_read, "uintptr_t", ms.Address + pair[1])
         if okP and p and p > 0x10000 and p < 0x7fffffffffff then
             for b = 0, 3 do
